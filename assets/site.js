@@ -1,5 +1,7 @@
 // Highcare 24 Hour Medical Centre concept. Nothing on these pages sends, dials or stores anything.
 const TOAST_MS = 3500;
+// The smallest possible WebP picture, used only to ask the browser whether it can open one.
+const TINY_WEBP = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
 const ROUTE = [
   'Start on Main Street, coming from Jabavu Drive.',
   'Pass 63rd Street. Keep going.',
@@ -36,8 +38,11 @@ function setUpStreets() {
   });
 }
 
+// Browsers disagree on ready-made year-first dates, so the date is put together from its parts.
 function harareToday() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Harare', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Harare', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+  const get = (type) => parts.find((p) => p.type === type).value;
+  return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
 function dateError(value) {
@@ -80,6 +85,15 @@ function setUpRequest() {
   updateRequest();
 }
 
+// iPhones that stopped at iOS 12 or 13 cannot open WebP, so every photo has a JPG twin for them.
+function setUpPhotos() {
+  const test = new Image();
+  test.onerror = () => document.querySelectorAll('img[src$=".webp"]').forEach((photo) => {
+    photo.src = photo.src.replace('.webp', '.jpg');
+  });
+  test.src = TINY_WEBP;
+}
+
 function setUpDemoButtons() {
   const messages = {
     call: 'Demo only. No call was made. On the finished site, this rings the clinic.',
@@ -91,6 +105,7 @@ function setUpDemoButtons() {
 }
 
 // One script serves all three pages, so each part starts only where its section exists.
+setUpPhotos();
 setUpDemoButtons();
 if ($('viewer')) setUpViewer();
 if ($('road')) setUpStreets();
