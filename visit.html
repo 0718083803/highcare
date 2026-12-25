@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-ZW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<title>Visit: Highcare 24 Hour Medical Centre (design concept)</title>
+<meta name="description" content="How to find Highcare 24 Hour Medical Centre on 65th Street and ask for a visit. A design concept, not the official website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visit Highcare 24 Hour Medical Centre">
+<meta property="og:description" content="A website design concept by Brandon Sande. Not the official website.">
+<meta property="og:url" content="https://0718083803.github.io/highcare/visit.html">
+<meta property="og:image" content="https://0718083803.github.io/highcare/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An X-ray viewer beside the words A medical centre with its own X-ray unit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="concept" aria-label="About this page">Design concept by Brandon Sande. Not the official website.</aside>
+
+<header class="head">
+  <a class="head__name" href="index.html">Highcare</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="services.html">What we offer</a>
+    <a href="visit.html" aria-current="page">Visit</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="streets" id="streets" aria-labelledby="streets-title">
+    <h1 id="streets-title">Count the streets</h1>
+    <div class="road" id="road" data-step="0">
+      <div class="road__lane" aria-hidden="true"><span>Main Street</span><i class="road__car"></i></div>
+      <ol class="road__streets">
+        <li>63<sup>rd</sup></li><li>64<sup>th</sup></li><li>65<sup>th</sup></li>
+      </ol>
+    </div>
+    <div class="streets__say">
+      <p id="step-text" aria-live="polite">Start on Main Street, coming from Jabavu Drive.</p>
+      <div class="actions">
+        <button class="btn btn--red" type="button" id="next">Next street</button>
+        <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Highcare+24+Hour+Medical+Centre+65th+Street+Machipisa+Harare" target="_blank" rel="noopener noreferrer">Get directions</a>
+      </div>
+      <p class="streets__note">Route read from Google Maps. <span class="tbc">[Clinic to confirm]</span></p>
+    </div>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="ask-title">
+    <form id="request" autocomplete="off" novalidate>
+      <h2 id="ask-title">Ask for a visit</h2>
+      <fieldset class="pick">
+        <legend>What do you need?</legend>
+        <label><input type="radio" name="kind" value="X-ray" checked><span>X-ray</span></label>
+        <label><input type="radio" name="kind" value="Doctor"><span>Doctor</span></label>
+      </fieldset>
+      <fieldset class="pick" id="letter">
+        <legend>Do you have a doctor’s letter for it?</legend>
+        <label><input type="radio" name="letter" value="yes" checked><span>Yes</span></label>
+        <label><input type="radio" name="letter" value="no"><span>Not yet</span></label>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>How will you pay?</legend>
+        <label><input type="radio" name="pay" value="PSMAS"><span>PSMAS</span></label>
+        <label><input type="radio" name="pay" value="Bank card"><span>Bank card</span></label>
+        <label><input type="radio" name="pay" value="Not sure" checked><span>Not sure</span></label>
+      </fieldset>
+      <label class="field" for="date">Which day?</label>
+      <input type="date" id="date">
+      <p class="error" id="date-error" role="alert"></p>
+    </form>
+    <div class="label" aria-labelledby="label-title">
+      <img src="assets/photos/phone.webp" width="1100" height="825" loading="lazy" alt="A clinician holding a phone">
+      <div class="label__film">
+        <h3 id="label-title">Your request</h3>
+        <dl>
+          <div><dt>For</dt><dd id="l-kind">X-ray</dd></div>
+          <div><dt>Day</dt><dd id="l-day">Choose a day</dd></div>
+          <div><dt>Paying</dt><dd id="l-pay">Not sure</dd></div>
+          <div><dt>Bring</dt><dd id="l-bring">Doctor’s letter</dd></div>
+        </dl>
+        <div class="actions">
+          <button class="btn btn--red" type="submit" form="request">Request this visit</button>
+          <button class="btn btn--line" type="button" data-demo="whatsapp">Ask on WhatsApp</button>
+        </div>
+        <p>Bookings, prices, WhatsApp number and what to bring: <span class="tbc">[Clinic to confirm]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-labelledby="facts-title">
+    <div>
+      <h2 id="facts-title">Contact</h2>
+      <dl class="rows">
+        <div><dt>Hours</dt><dd>Open 24 hours</dd></div>
+        <div><dt>Phone</dt><dd>+263 77 619 5531</dd></div>
+        <div><dt>Address</dt><dd>342 65th Street, Engineering, Machipisa, Harare</dd></div>
+        <div><dt>Cards</dt><dd>Credit and debit cards</dd></div>
+        <div><dt>Medical aid</dt><dd>On the PSMAS list of February 2025. <span class="tbc">[Clinic to confirm this and any others]</span></dd></div>
+      </dl>
+      <div class="actions"><button class="btn btn--red" type="button" data-demo="call">Call the clinic</button></div>
+    </div>
+    <p class="photo">[Your front sign photo here]</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__big">342 65th Street</p>
+  <p>Highcare 24 Hour Medical Centre, Engineering, Machipisa, Highfield, Harare. +263 77 619 5531</p>
+  <p>Hours, access and card details come from the clinic’s Google listing, checked on 25 December 2026.</p>
+  <p>Photos are free stock images from Unsplash. They do not show this clinic, its staff or its patients.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
